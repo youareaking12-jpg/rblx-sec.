@@ -1,16 +1,98 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#08090d" />
-  <meta name="description" content="RBLX.SEC — Roblox account security education and protection checklist." />
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <title>RBLX.SEC — Account Security</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBLX.SEC | Security Center</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{
+ color:#ff263f;font-size:27px;
+ font-weight:900;padding:20px 0;
+}
+.card{
+ background:#151515;border:1px solid #8e1728;
+ border-radius:15px;padding:20px;
+ margin:18px 0;
+}
+h2{color:#ff3048}
+p{color:#bbb;line-height:1.6}
+button{
+ background:#c51632;color:white;border:0;
+ padding:14px;border-radius:9px;
+ font-weight:bold;width:100%;margin-top:12px;
+}
+input{
+ width:100%;padding:14px;background:#090909;
+ color:white;border:1px solid #a51b30;
+ border-radius:8px;margin-top:10px;
+}
+.result{color:#ff5368;font-weight:bold}
+footer{color:#777;text-align:center;margin-top:35px}
+</style>
 </head>
 <body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
+<header>RBLX.SEC</header>
+<p>ROBLOX ACCOUNT SECURITY CENTER</p>
+
+<div class="card">
+<h2>System Dashboard</h2>
+<p>Welcome to RBLX.SEC.</p>
+<p class="result">● SECURITY CENTER ONLINE</p>
+<p>Version 1.0 | Account Protection</p>
+</div>
+
+<div class="card">
+<h2>Password Lab</h2>
+<p>Test a sample password locally.
+Never enter your actual Roblox password.</p>
+<input id="pass" type="password"
+placeholder="Enter a sample password">
+<button onclick="checkPassword()">ANALYZE PASSWORD</button>
+<p id="result" class="result"></p>
+</div>
+
+<div class="card">
+<h2>Security Checklist</h2>
+<p>✓ Enable two-step verification.</p>
+<p>✓ Use a unique password.</p>
+<p>✓ Never share your login information.</p>
+<p>✓ Check suspicious links before opening.</p>
+<p>✓ Review your account sessions.</p>
+</div>
+
+<div class="card">
+<h2>Official Roblox Support</h2>
+<p>Visit Roblox's official support page
+for account recovery and security help.</p>
+<button onclick="window.open('https://www.roblox.com/support','_blank')">
+OPEN ROBLOX SUPPORT
+</button>
+</div>
+
+<footer>RBLX.SEC © 2026 | Account Safety</footer>
+
+<script>
+function checkPassword(){
+ const p=document.getElementById('pass').value;
+ const r=document.getElementById('result');
+ if(!p){r.textContent='Enter a sample password first.';return;}
+ let score=0;
+ if(p.length>=12)score++;
+ if(/[A-Z]/.test(p))score++;
+ if(/[a-z]/.test(p))score++;
+ if(/[0-9]/.test(p))score++;
+ if(/[^A-Za-z0-9]/.test(p))score++;
+ const levels=['Very weak','Weak','Fair','Good','Strong','Very strong'];
+ r.textContent='Result: '+levels[score]+' ('+score+'/5)';
+}
+</script>
 </body>
 </html>
+
+
